@@ -20,6 +20,7 @@ Welcome
 ### Recent Posts
 
 
+- [Rethinking static site search for the Markdown Web](/blog/2026/11/28/rethinking_web_search_p1.md), 2026-11-28
 - [The Markdown Web](/blog/2026/11/22/The_Markdown_Web.md), 2026-11-23
 - [Natural Language as programming language](/blog/2026/06/30/natural_language_programming.md), 2026-06-30
 - [Libraries and Archives, a Natural Home for Language Models](/blog/2026/04/25/a_natural_home_for_language_models.md), 2026-04-25
