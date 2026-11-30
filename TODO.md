@@ -22,3 +22,7 @@ Someday Maybe
     - [ ] apply a11y accessibility recommendations
 - [ ] Write blog post about my Caltech Library work, link to demos
 
+## GitHub
+
+- [ ] issue #6 broken page
+      http://localhost:8000/mars-2020.html is broken, it should show  the Mars tickets, but it has an error about NASA site not allowing the include. I need to see how to fix that.
