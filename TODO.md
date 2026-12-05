@@ -26,3 +26,7 @@ Someday Maybe
 
 - [ ] issue #6 broken page
       http://localhost:8000/mars-2020.html is broken, it should show  the Mars tickets, but it has an error about NASA site not allowing the include. I need to see how to fix that.
+- [ ] issue #? Better support the Markdown-Web
+      the page themes for the website need to include the link with a rel="alternative" pointing at the 
+      Markdown version of the HTML pages.
+
