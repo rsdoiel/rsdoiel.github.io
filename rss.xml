@@ -5,10 +5,60 @@
     <title><![CDATA[An Antenna Website]]></title>
     <description><![CDATA[This is the default websites created by the antenna init action.]]></description>
     <link>https://rsdoiel.github.io/pages.xml</link>
-    <lastBuildDate>05 Dec 26 17:00 -0800</lastBuildDate>
+    <lastBuildDate>06 Dec 26 08:45 -0800</lastBuildDate>
     <generator>antenna/0.2.1</generator>
     <docs>https://cyber.harvard.edu/rss/rss.html</docs>
     <item>
+      <title>Under the hood, simple parts make the Markdown Web</title>
+      <link>https://rsdoiel.github.io/blog/2026/12/06/under_the_hood_markdown_web.html</link>
+      <description>
+        <![CDATA[A short article covering the four types of files that make the
+        Markdown Web work.]]>
+      </description>
+      <source:markdown>---
+author: R. S. Doiel
+dateCreated: 2026-12-06T00:00:00Z
+dateModified: &#34;2026-12-06&#34;
+datePublished: 2026-12-06T00:00:00Z
+description: |
+    A short article covering the four types of files that make the
+    Markdown Web work.
+keywords:
+    - markdown web
+    - file types
+postPath: blog/2026/12/06/under_the_hood_markdown_web.md
+title: Under the hood, simple parts make the Markdown Web
+
+---
+
+
+# Under the hood, simple parts make the Markdown Web
+
+By R. S. Doiel, 2026-12-06
+
+Dave Winer&#39;s [BonBon](https://github.com/scripting/bonBon/) shows us the Markdown Web. But how is it knitting the Markdown together beyond links in a Markdown document? What types of files enable it? Where do those files live? The Markdown Web is incredible simple but it&#39;s slightly more than just a bunch of Markdown files served out over HTTP. It relies on [four types of files](https://raw.githubusercontent.com/scripting/bonBon/refs/heads/main/docs/charter.md) which can be categorized as
+
+- content
+- presentation
+- navigation
+- services
+
+Content of course is the file type, Markdown. It&#39;s in the name, Markdown Web, which is the focal point of Dave&#39;s browser BonBon. You could also call it the BonBon web (which I like because it is shorter and the name of a confection). But BonBon and the Markdown Web are more than Markdown. It includes presentation, navigation and services.
+
+Presentation in BonBon is controlled by CSS, a presentation language. Unlike the HTML Web the CSS is browser side. It&#39;s under the control of the reader. We&#39;ve already seen community contributed CSS added to the Markdown Browser, example Dark Mode. It resides in BonBon&#39;s data folder under style sheets. Any clever reader, who knows CSS or can ask a language model, can change how the Markdown Web looks without asking permission. 
+
+What about navigation? Isn&#39;t that just embedded in the Markdown document? Early in the HTML Web people realized that what distinguishes a site from a page is in large part how you navigate through it. Two big organizations emerged, the Wiki and Blogs. Navigation is accomplished by hypertext links but links can play different roles. As an explain, if I write an information science paper I might link to my foot notes or end notes. I also will likely link out to other resources related to the topic. The relationship of those two types of links remain constant where I view the document locally or on one or more remote sites. There is a third type of link and that links with in a website itself. Think next article or post. A link back to a table of contents or index of terms. These are navigational links and embedding them in your content document makes maintaining your site and it&#39;s organization a nightmare. One of the reason you saw the rise of content managements systems (example WordPress, Drupal) was in large part because you want to automate the maintenance of navigational links.
+
+The Markdown Web provides a simple solution. Dave chose to include a table of contents in a well know location of Markdown websites, `/.well-known/toc.opml`. He realized that navigation is a relationship of links and chose OPML as the way to express that. OPML, like Markdown, has a long history and is an off the shelf technology. It&#39;s the file format used to exchange bookmarks and reading lists between systems. It&#39;s proven and not new. It is easy to generate (it&#39;s just and XML file) and consume by programs. What it enables is what I think of as a logical page turn. In an eBook I turn pages and have a table of contents I can use to navigate through a book. This is what the `toc.opml` provides. Rather than focus on a page inventory like a sitemap files does, it provides a means for the user to navigate through the site without requiring the writer to embed navigation elements in every Markdown file. Like a sitemap it doesn&#39;t have to be a single file, it can link to other OPML files that get included from the site level `toc.opml` file.
+
+There&#39;s one more file type in our list that describes services. Services is where we can integrate dynamic systems with the Markdown Web. Right not the main service we&#39;re missing is search. Dave&#39;s thought of that. Site services are described in a simple JSON files, `/./well-known/bonbon.json`. It can specify up to three things currently. It can tell BonBon where to find the search service using the `urlSearch` attribute. This simplifies what is provided in the Open Search Description document of an HTML Web site. It includes an optional `urlUpdateSocket` attribute which BonBon can use to monitor when to update a page. This will likely come in helpful with RSS services like RSS chat. It could also be used by other dynamic content sites like real-time weather monitoring. Finally there is `urlMirrorOf` which is used to point at a canonical site, example scripting.com, that is made viewable from the Markdown, example &#60;http://dave.writersweb.org/scripting/&#62;. 
+
+With these four file types we can construct the Markdown Web. It&#39;s simple. Each file type itself is a well known format with a long history now. Very little is new but it&#39;s the organization and distillation that gives us both power and flexibility as we make a simple web of our own.</source:markdown>
+      <dc:creator>R. S. Doiel</dc:creator>
+      <enclosure url="https://rsdoiel.github.io/blog/2026/12/06/under_the_hood_markdown_web.md" length="5199" type="text/markdown" />
+      <guid isPermaLink="true">https://rsdoiel.github.io/blog/2026/12/06/under_the_hood_markdown_web.html</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
+    </item>    <item>
       <title>Rethinking static site search for the Markdown Web, Part 2</title>
       <link>https://rsdoiel.github.io/blog/2026/12/05/rethinking_web_search_p2.html</link>
       <description>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" >
+  <meta name="generator" content="antenna/0.2.1" >
+  <meta name="date" content="2026-12-06T09:37:05-08:00" >
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" >
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" >
+  <meta name="language" content="EN" >
+  <title>Under the hood, simple parts make the Markdown Web</title>
+  <link rel="alternate" type="text/markdown" title="Under the hood, simple parts make the Markdown Web" href="under_the_hood_markdown_web.md" >
+  <link rel="stylesheet" type="text/css" href="/css/site.css" >
+  <link rel="alternate" type="application/rss+xml" title="Recent Blog Post" href="index.xml" >
+  <link rel="alternate" type="application/rss+xml" title="Archive of Blog Posts" href="archive.xml" >
+  <link rel="search" type="application/opensearchdescription+xml" title="Robert's Rambling Search Engine" href="osd.xml" >
+  <script type="module" src="/modules/copyToClipboard.js" ></script>
+  <meta name="dateModified" content="2026-12-06">
+  <meta data-pagefind-filter="dateModified[content]" content="2026-12-06">
+  <meta name="keywords" content="markdown web">
+  <meta data-pagefind-filter="keywords[content]" content="markdown web">
+  <meta name="keywords" content="file types">
+  <meta data-pagefind-filter="keywords[content]" content="file types">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav aria-label="Site navigation">
+    <ul>
+    <li><a href="/" title="R. S. Doiel"><img class="blog-logo" src="/media/Wee-Free-Doiels-Summer-Reading.svg" alt="Wee Free Doiels, Summer Reading"></a></li>
+    <li><a href="/">R. S. Doiel</a></li>
+    <li><a href="/about.html">About</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/presentations.html">Presentations</a></li>
+    <li><a href="/series/">Series</a></li>
+    <li><a href="/search.html">Search</a></li>
+    <li><a href="https://github.com/rsdoiel">GitHub</a></li>
+    <li><a href="/rss.xml" title="RSS Feed">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 11a9 9 0 0 1 9 9"></path>
+    <path d="M4 4a16 16 0 0 1 16 16"></path>
+    <circle cx="5" cy="19" r="1"></circle> </svg> RSS </a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content" tabindex="-1">
+    <article data-published="2026-12-06" data-link="https://rsdoiel.github.io/blog/2026/12/06/under_the_hood_markdown_web.html">
+      <h1>Under the hood, simple parts make the Markdown Web</h1>
+      <p>By R. S. Doiel, 2026-12-06</p>
+      <p>Dave Winer's <a href="https://github.com/scripting/bonBon/">BonBon</a> shows us the Markdown Web. But how is it knit together? What types of files enable it? Where do those files live? The Markdown Web is incredibly simple, only slightly more than Markdown files served out over HTTP. It is built from <a href="https://raw.githubusercontent.com/scripting/bonBon/refs/heads/main/docs/charter.md">four types of files</a>. I think of them as servicing four purposes.</p>
+      <ul>
+      <li>content</li>
+      <li>presentation</li>
+      <li>navigation</li>
+      <li>services</li>
+      </ul>
+      <p>Content of course is the file type, Markdown. It's in the name, Markdown Web. It is the focal point of Dave's browser BonBon. It is what the writer writes. But BonBon understands more than Markdown. It understands files for presentation, navigation and services too.</p>
+      <p>Presentation resides reader side in BonBon. The language used to express it is <a href="https://en.wikipedia.org/wiki/CSS">CSS</a>. Unlike the HTML Web, the Markdown Web's CSS is browser side. This is a key point. It's under the control of the reader. Anyone can provide their own and have their BonBon use it so they can view the web in a form they like.</p>
+      <p>What about navigation? Why isn't this just embedded in the Markdown document? Early in the HTML Web people realized that what distinguishes a site from a page is in large part how you navigate through it. Two big organizations emerged, Wikis and Blogs. Both could contain the same content but their organization is determined by how you navigate through them.</p>
+      <p>What Wiki and Blogs demonstrate is hyperlinks come in different flavors. If I write an academic work I might link to my foot notes, end notes, an index or appendix. I am might link out to other resources related to the topic or link to citations I reference. The relationship of these two types of links remain constant regardless of where the document is hosted. It can be on a publisher site or in library's repository system. If we require the content document to embed navigation links in the document where that document works is restricted. That's going to brake down quickly. That's why embedding site navigation in our content documents is a bad idea.</p>
+      <p>We still need to be able to navigate within our site? How do we address that? Dave's solution is powerful and simple. It is provided by the file called <code>/.well-known/toc.opml</code>. The <code>toc.opml</code> file  describes the suggested reading relationship between pages. OPML is an XML format particularly good at describing lists and list like relationships. This also maps well to figuring out page relationships. Unlike a sitemap in the HTML Web which is designed to inventory a site's pages, the <code>toc.opml</code> shows us a reading path. This also shows us what is interesting to index in a site. BonBon uses the <code>toc.opml</code> and the other OPML files it's includes to create next and previous links for each page you view on a site. It facilitates an eBook like reading experience.</p>
+      <p>There's one more file type in our list that describes services. Services are things like search engines. They can provide dynamic content. A real-time weather site is another example. BonBon supports services using a JSON file called <code>/.well-known/bonbon.json</code>. It is read once per site visit by the BonBon browser. It may contain three attributes.  It can tell BonBon where to find the search service using the <code>urlSearch</code> attribute. It includes an optional <code>urlUpdateSocket</code> attribute which BonBon can use to monitor updates to a page you are viewing. This opens the door for things like RSS chat being native on the Markdown Web. Finally there is <code>urlMirrorOf</code> which is used to point at a canonical site, example scripting.com, that is made viewable on the Markdown Web at <a href="http://dave.writersweb.org/scripting/">http://dave.writersweb.org/scripting/</a>.</p>
+      <p>With these four file types we can construct the Markdown Web. It's simple. Each file type itself is a well known format with a long history now. The insight Dave brings is in how we fit those pieces together. His is a distillation that gives us both power and flexibility as we make a simpler web friendly for writers and readers. It's a web we can own.</p>
+      
+    </article>
+  </main>
+  <footer>
+    <p>copyright © 2016 - 2026 R. S. Doiel<br /> <a
+    href="/rssfeed.html">RSS</a> feeds and website built with <a
+    href="https://rsdoiel.github.io/antennaApp">antennaApp</a>.
+    <script type="module">
+      await import('/pagefind/pagefind-highlight.js');
+      new PagefindHighlight({ highlightParam: "highlight" });
+    </script>
+  </footer>
+</body>
+</html>

@@ -6,6 +6,7 @@ author: R. S. Doiel
 ### Recent Posts
 
 
+- [Under the hood, simple parts make the Markdown Web](/blog/2026/12/06/under_the_hood_markdown_web.md), 2026-12-06
 - [Rethinking static site search for the Markdown Web, Part 2](/blog/2026/12/05/rethinking_web_search_p2.md), 2026-12-05
 - [Rethinking static site search for the Markdown Web](/blog/2026/11/28/rethinking_web_search_p1.md), 2026-11-28
 - [The Markdown Web](/blog/2026/11/22/The_Markdown_Web.md), 2026-11-23
